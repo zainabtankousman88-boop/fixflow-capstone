@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102a2a">
+<title>FixFlow | Report and track a home repair</title>
+<meta name="description" content="Report a repair, see how serious it has been judged to be, and track it. Safety hazards are checked against Awaab's Law timescales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#142b2b;--deep:#102a2a;--deep2:#183b38;--mint:#b8d6c8;--mint2:#e4eee8;--cream:#f7f7f1;--paper:#fffefa;--gold:#c5a46d;--muted:#4f625a;--line:#e4e9e3;--red:#a33e38;--shadow:0 22px 70px rgba(16,42,42,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.topbar{height:76px;padding:0 clamp(22px,6vw,90px);display:flex;align-items:center;justify-content:space-between;background:var(--deep);color:white}
+.brand{display:flex;align-items:center;gap:12px;font-family:Manrope,sans-serif;font-weight:800;letter-spacing:.13em;font-size:17px}.brand-mark{width:34px;height:34px;border:1px solid rgba(184,214,200,.55);border-radius:11px;display:grid;place-items:center;color:var(--mint);font-size:18px}.brand small{display:block;font:500 9px "DM Sans";letter-spacing:.22em;color:#a9c1b6;margin-top:3px}
+.nav-note{font-size:12px;color:#c1d0c9;letter-spacing:.08em}.hero{background:var(--deep);color:white;padding:72px clamp(22px,8vw,120px) 105px;position:relative;overflow:hidden}.hero:before{content:"";position:absolute;width:520px;height:520px;border:1px solid rgba(184,214,200,.13);border-radius:50%;right:-110px;top:-290px;box-shadow:0 0 0 55px rgba(184,214,200,.035),0 0 0 110px rgba(184,214,200,.025)}.hero:after{content:"";position:absolute;width:280px;height:280px;border:1px solid rgba(197,164,109,.22);border-radius:50%;right:12%;bottom:-230px}
+.eyebrow{color:var(--mint);font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";width:28px;height:1px;background:var(--gold)}
+h1{font:600 clamp(38px,6vw,68px)/1.08 Manrope,sans-serif;letter-spacing:-.055em;max-width:740px;margin:22px 0 18px}.hero p{color:#c7d4ce;max-width:570px;line-height:1.8;font-size:15px;margin:0}.hero-tags{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;color:#d3ded8;font-size:11px}.hero-tags span{display:flex;align-items:center;gap:8px}.hero-tags i{width:6px;height:6px;background:var(--gold);border-radius:50%}
+main{max-width:1180px;margin:-48px auto 0;padding:0 24px 80px;position:relative;z-index:2}.workspace{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.8fr);gap:22px;align-items:start}.panel{background:var(--paper);border:1px solid rgba(20,43,43,.07);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}.panel-head{padding:27px 32px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.panel-head h2{font:700 20px Manrope;margin:0 0 7px;letter-spacing:-.03em}.panel-head p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}.step{font-size:10px;letter-spacing:.14em;color:#3f5a4d;background:var(--mint2);padding:8px 11px;border-radius:30px;white-space:nowrap;font-weight:700}
+form{padding:27px 32px 32px}.section-label{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#4d6359;font-weight:700;margin:0 0 17px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:17px 16px}.field{display:flex;flex-direction:column;gap:8px}.field.full{grid-column:1/-1}label{font-size:11px;font-weight:700;color:#304943}label .optional{font-weight:400;color:#5f7067}.control{width:100%;border:1px solid #dfe6df;background:#fff;border-radius:9px;padding:13px 14px;color:var(--ink);outline:none;font-size:13px;transition:.2s}.control:focus{border-color:#6e9b87;box-shadow:0 0 0 3px rgba(110,155,135,.13)}.control::placeholder{color:#62726a}select.control{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2371817b' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}textarea.control{min-height:118px;resize:vertical;line-height:1.6}.hint{font-size:10px;color:#56695f;line-height:1.5}.choice-row{display:flex;gap:10px}.choice{flex:1;position:relative}.choice input{position:absolute;opacity:0}.choice span{display:flex;justify-content:center;align-items:center;padding:12px;border:1px solid #dfe6df;border-radius:9px;color:#4a5f55;font-size:12px;font-weight:600;cursor:pointer}.choice input:checked+span{background:var(--mint2);border-color:#80a993;color:#244b3e}.choice input:focus-visible+span{outline:3px solid rgba(110,155,135,.25)}
+.submit-row{display:flex;align-items:center;gap:15px;margin-top:25px}.primary{border:0;background:var(--deep2);color:#fff;border-radius:9px;padding:15px 23px;font-weight:700;font-size:12px;letter-spacing:.04em;display:flex;align-items:center;gap:14px;transition:.2s}.primary:hover{background:#24564d;transform:translateY(-1px)}.primary:disabled{opacity:.6;cursor:wait;transform:none}.submit-note{font-size:10px;color:#56695f;line-height:1.5}.message{display:none;margin-top:18px;padding:14px 16px;border-radius:9px;font-size:12px;line-height:1.6}.message.show{display:block}.message.success{background:#eaf3ed;color:#28563f;border:1px solid #d2e5d8}.message.error{background:#fbefed;color:#8a3933;border:1px solid #f0d6d2}.ticket-result{font-weight:800;letter-spacing:.06em;display:block;margin-top:6px;font-size:15px}
+.side{display:flex;flex-direction:column;gap:20px}.side-card{background:var(--paper);border:1px solid rgba(20,43,43,.07);border-radius:16px;padding:25px;box-shadow:0 12px 40px rgba(16,42,42,.06)}.side-card.dark{background:var(--deep2);color:#fff;border:0}.side-kicker{font-size:9px;letter-spacing:.19em;text-transform:uppercase;color:#4d6a5d;font-weight:700}.dark .side-kicker{color:var(--mint)}.side-card h3{font:700 18px/1.3 Manrope;margin:12px 0 9px;letter-spacing:-.03em}.side-card p{font-size:12px;line-height:1.75;color:#4f625a;margin:0}.dark p{color:#c0d0c7}.track-form{display:flex;gap:8px;margin-top:19px}.track-form input{min-width:0;flex:1;border:1px solid #dfe6df;border-radius:8px;padding:12px;font-size:12px;outline:none}.track-form input:focus{border-color:#6e9b87}.track-form button{border:0;border-radius:8px;background:var(--deep2);color:white;padding:0 15px;font-size:11px;font-weight:700}.track-message{display:none;margin-top:14px;font-size:11px;line-height:1.6;padding:12px;background:#f2f5f0;border-radius:8px;color:#41564c}.track-message.show{display:block}.track-message.error{background:#fbefed;color:#8a3933}.side-card .track-message p{color:#41564c}.track-message strong{display:block;font-size:13px;color:var(--ink);margin-bottom:6px}.track-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.track-meta div{background:#fff;border:1px solid #e4e9e3;border-radius:7px;padding:9px}.track-meta small{display:block;color:#56695f;font-size:9px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}.track-meta b{font-size:11px;color:#304943}.how-list{margin-top:19px;display:grid;gap:16px}.how-item{display:flex;gap:12px;align-items:flex-start}.how-num{width:26px;height:26px;border-radius:50%;background:var(--mint2);color:#315c4b;display:grid;place-items:center;font-size:10px;font-weight:800;flex:none}.how-item b{display:block;font-size:11px;margin:1px 0 4px}.how-item span{display:block;font-size:10px;color:#56695f;line-height:1.5}
+.badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}.badge.emergency,.badge.critical{background:#f6dcd9;color:#8a2f29}.badge.significant,.badge.high{background:#f8e7cf;color:#8a5a14}.badge.routine,.badge.medium,.badge.low{background:#e0efe6;color:#28563f}
+.result-card{margin-top:12px;background:#fff;border:1px solid #d2e5d8;border-radius:10px;padding:14px;color:var(--ink)}.result-card.emergency{border-color:#e3b5b0;background:#fff8f7}.result-card .badges{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.result-card dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:11px}.result-card dt{color:#56695f}.result-card dd{margin:0;font-weight:600;color:#304943}.result-card .alert{margin-top:12px;padding:10px 12px;border-radius:8px;background:#fbefed;color:#8a3933;font-size:11px;line-height:1.6;font-weight:600}.result-card .review{margin-top:10px;font-size:11px;color:#5d6f66}
+.notice{margin-top:18px;padding:13px 14px;border-left:2px solid var(--gold);background:#faf8f1;color:#3d4f46;font-size:10px;line-height:1.65}.footer{max-width:1180px;margin:0 auto;padding:0 24px 30px;display:flex;justify-content:space-between;gap:20px;color:#53675d;font-size:10px}.footer b{color:#52675d;letter-spacing:.12em}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.side-card.dark{grid-column:1/-1}.hero{padding-top:58px}}
+@media(max-width:560px){.topbar{height:66px}.nav-note{display:none}.hero{padding:48px 23px 85px}main{padding:0 13px 55px}.panel-head{padding:23px 20px 18px}form{padding:23px 20px 25px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.side{display:flex}.submit-row{align-items:flex-start;flex-direction:column}.primary{width:100%;justify-content:center}.footer{padding:0 18px 25px;flex-direction:column}}
+
+/* Accessibility and readability layer: WCAG 2.2 AA, UK conventions */
+body{font-size:16px;line-height:1.55}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#102a2a;padding:10px 14px;border-radius:6px;z-index:10;font-weight:700}.skip:focus{left:8px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+a{color:inherit}:focus-visible{outline:3px solid #1d70b8;outline-offset:2px}
+.nav-note{font-size:14px}.eyebrow{font-size:13px}.hero p{font-size:17px}.hero-tags{font-size:14px}
+.panel-head h2{font-size:22px}.panel-head p{font-size:15px}.step{font-size:12px}
+.section-label{font-size:13px}label,legend{font-size:15px;font-weight:700;color:#304943}legend{padding:0;margin-bottom:8px}
+fieldset.field{border:0;padding:0;margin:0;min-width:0}
+.control{font-size:16px;padding:14px;min-height:48px}.hint{font-size:14px}.choice span{font-size:16px;min-height:48px}
+.primary{font-size:16px;min-height:48px}.submit-note{font-size:14px}.message{font-size:15px}.ticket-result{font-size:18px}
+.side-kicker{font-size:12px}.side-card h3{font-size:20px}.side-card p{font-size:15px}
+.track-form input{font-size:16px;min-height:48px}.track-form button{font-size:15px;min-height:48px;padding:0 18px}
+.track-message{font-size:14px}.track-message strong{font-size:15px}.track-meta small{font-size:12px}.track-meta b{font-size:14px}
+.how-item b{font-size:15px}.how-item span{font-size:14px}.how-num{font-size:12px}
+.footer{font-size:13px}.badge{font-size:12px}.result-card dl{font-size:14px}.result-card .alert,.result-card .review{font-size:14px}
+.emergency-box{background:#fbefed;border:2px solid #a33e38;border-radius:10px;padding:16px 18px;margin:0 0 18px;color:#5e1f1b;font-size:16px;line-height:1.6}.emergency-box strong{display:block;font-size:18px;margin-bottom:4px}.emergency-box a{font-weight:800;color:#7a2520}
+.req-note{font-size:14px;color:#4f625a;margin:0 0 20px}
+.privacy{max-width:1180px;margin:0 auto;padding:0 24px 18px;font-size:14px;color:#3d4f46}.privacy summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}.privacy p{max-width:70ch;line-height:1.7}
+.track-form button{background:#b8d6c8;color:#102a2a;border-radius:8px}.track-form button:hover{background:#d3e7dc}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the form</a>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">F</div><div>FIXFLOW<small>PROPERTY CARE PLATFORM</small></div></div>
+  <div class="nav-note">A clearer way to get things fixed.</div>
+</header>
+<section class="hero">
+  <div class="eyebrow">Resident support, reimagined</div>
+  <h1>Good homes deserve<br>great care.</h1>
+  <p>Tell us what needs attention. We’ll log your request, review the details and help direct it to the right maintenance team.</p>
+  <div class="hero-tags"><span><i></i> Simple issue reporting</span><span><i></i> Request tracking</span><span><i></i> Clear updates</span></div>
+</section>
+<main id="main">
+<div class="workspace">
+  <section class="panel">
+    <div class="panel-head"><div><h2>Submit a maintenance request</h2><p>Share a few details so the property team can get started.</p></div><span class="step">01 / REPORT</span></div>
+    <form id="requestForm">
+      <div class="emergency-box" role="note"><strong>Is it an emergency?</strong> Do not use this form. If you smell gas, call the National Gas Emergency Service on <a href="tel:0800111999">0800 111 999</a> (free, 24 hours). If anyone is in danger, or there is fire, call <a href="tel:999">999</a>.</div>
+      <p class="req-note">All fields are required unless marked optional.</p>
+      <p class="section-label">Your details</p>
+      <div class="fields">
+        <div class="field"><label for="tenant_name">Full name</label><input class="control" id="tenant_name" name="tenant_name" autocomplete="name" placeholder="e.g. Alex Morgan" required maxlength="100"></div>
+        <div class="field"><label for="email">Email address</label><input class="control" id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="120"></div>
+        <div class="field"><label for="phone">Phone number <span class="optional">(optional)</span></label><input class="control" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Your contact number" maxlength="30"></div>
+        <div class="field"><label for="property">Property / building</label><input class="control" id="property" name="property" placeholder="Building or property name" required maxlength="160"></div>
+      </div>
+      <p class="section-label" style="margin-top:29px">The issue</p>
+      <div class="fields">
+        <div class="field"><label for="issue_type">Issue category</label><select class="control" id="issue_type" name="issue_type" required><option value="">Select a category</option><option>Plumbing</option><option>Electrical</option><option>Heating</option><option>Security</option><option>Appliance</option><option>Other</option></select></div>
+        <fieldset class="field"><legend>Can you currently use the property?</legend><div class="choice-row"><label class="choice"><input type="radio" name="property_usable" value="Yes" checked><span>Yes</span></label><label class="choice"><input type="radio" name="property_usable" value="No"><span>No</span></label></div></fieldset>
+        <div class="field full"><label for="description">Describe what has happened</label><textarea class="control" id="description" name="description" placeholder="Tell us where the problem is, what you noticed and whether it is getting worse..." required maxlength="2000"></textarea><span class="hint">Please include any details that may help the maintenance team understand the issue.</span></div>
+        <div class="field full"><label for="started_at">When did it start? <span class="optional">(optional)</span></label><input class="control" id="started_at" name="started_at" placeholder="e.g. Since Friday, or 20/12/2026" maxlength="100"><span class="hint">Write it in your own words. An approximate date is fine.</span></div>
+      </div>
+      <div class="submit-row"><button class="primary" id="submitBtn" type="submit">Send maintenance request <span>→</span></button><span class="submit-note">Your details are used to process and follow up on this request.</span></div>
+      <div id="submitMessage" class="message" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+  <aside class="side">
+    <section class="side-card dark">
+      <div class="side-kicker">Already reported an issue?</div>
+      <h3>Track your request.</h3>
+      <p>Enter the ticket reference you received after submitting your request to view its latest recorded status.</p>
+      <form class="track-form" id="trackForm"><label class="sr-only" for="ticket_id">Ticket reference</label><input id="ticket_id" autocomplete="off" name="ticket_id" placeholder="e.g. FIX-20261219-123456-123" required><button type="submit" id="trackBtn">Track</button></form>
+      <div class="track-message" id="trackMessage" role="status" aria-live="polite"></div>
+    </section>
+    <section class="side-card">
+      <div class="side-kicker">What happens next</div><h3>From report to resolution.</h3><p>Your request is recorded and reviewed so it can be directed appropriately.</p>
+      <div class="how-list">
+        <div class="how-item"><div class="how-num">1</div><div><b>We receive your request</b><span>A unique ticket reference is created for your report.</span></div></div>
+        <div class="how-item"><div class="how-num">2</div><div><b>It is reviewed</b><span>AI suggests a category and hazard level. Safety rules decide the final priority and deadline.</span></div></div>
+        <div class="how-item"><div class="how-num">3</div><div><b>The team follows up</b><span>Use your ticket reference to check the latest recorded status.</span></div></div>
+      </div>
+    </section>
+  </aside>
+</div>
+</main>
+<section class="privacy" id="privacy"><details><summary>Privacy notice</summary>
+<p><strong>This is a portfolio demonstration, not a live housing service.</strong> Please do not enter real personal details or real emergencies.</p>
+<p>The form collects your name, email, phone number, property and a description of the problem. It is used only to log, triage and follow up the repair. An AI model suggests a category and hazard level; fixed safety rules and a person make the final decisions. Details are stored in a private Airtable base and are not sold or shared. In a live service you would have the right to see, correct or ask for deletion of your data under UK GDPR, and a named data controller and retention period would be shown here.</p>
+</details></section>
+<footer class="footer"><span><b>FIXFLOW</b> &nbsp; Thoughtful property maintenance coordination.</span><span>Resident request portal</span></footer>
+<script>
+/* Add your n8n Production webhook URLs below.
+   Submit workflow path: /webhook/fixflow-request
+   Track workflow path:  /webhook/fixflow-track
+*/
+const SUBMIT_WEBHOOK_URL = "https://n8n-toucanet-59.pikapod.net/webhook/fixflow-request";
+const TRACK_WEBHOOK_URL = "https://n8n-toucanet-59.pikapod.net/webhook/fixflow-track";
+
+async function postJson(url, payload) {
+  const response = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  const raw = await response.text();
+  let data;
+  try { data = raw ? JSON.parse(raw) : {}; }
+  catch { throw new Error("The workflow returned an unreadable response. Check the n8n Respond to Webhook node."); }
+  if (!response.ok) throw new Error(data.message || `Request failed (${response.status}).`);
+  return data;
+}
+function badge(text, kind) {
+  const b = document.createElement("span");
+  b.className = "badge " + String(kind || text).toLowerCase();
+  b.textContent = text;
+  return b;
+}
+function deadlineText(v) {
+  if (!v) return "Not available";
+  return /^\d{4}-\d{2}-\d{2}/.test(v) ? v + " (UK time)" : v;
+}
+function buildResultCard(r) {
+  const card = document.createElement("div");
+  card.className = "result-card" + (r.emergency ? " emergency" : "");
+  const badges = document.createElement("div"); badges.className = "badges";
+  if (r.hazard_class) badges.appendChild(badge(r.hazard_class + " hazard", r.hazard_class));
+  if (r.priority) badges.appendChild(badge("Priority: " + r.priority, r.priority));
+  card.appendChild(badges);
+  const dl = document.createElement("dl");
+  [["Category", r.category], ["Suggested team", r.recommended_team], ["Investigate by", deadlineText(r.investigate_by)], ["Summary", r.summary]].forEach(([k, v]) => {
+    if (!v) return;
+    const dt = document.createElement("dt"), dd = document.createElement("dd");
+    dt.textContent = k; dd.textContent = v; dl.append(dt, dd);
+  });
+  card.appendChild(dl);
+  if (r.safety_note) { const a = document.createElement("div"); a.className = "alert"; a.textContent = r.safety_note; card.appendChild(a); }
+  if (r.emergency) { const a = document.createElement("div"); a.className = "alert"; a.textContent = "This has been flagged as an emergency and the property team has been alerted. If anyone is in danger, call 999 now."; card.appendChild(a); }
+  if (r.needs_human_review) { const v = document.createElement("div"); v.className = "review"; v.textContent = "A member of the property team will review this report personally."; card.appendChild(v); }
+  return card;
+}
+function showMessage(el, text, type) {
+  el.className = "message show " + type;
+  el.textContent = text;
+}
+document.getElementById("requestForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const message = document.getElementById("submitMessage");
+  const button = document.getElementById("submitBtn");
+  if (!SUBMIT_WEBHOOK_URL || SUBMIT_WEBHOOK_URL.includes("PASTE_")) {
+    showMessage(message, "Please add your n8n Submit Maintenance Request webhook URL in the HTML configuration first.", "error"); return;
+  }
+  const values = Object.fromEntries(new FormData(form).entries());
+  button.disabled = true; button.textContent = "Submitting…";
+  message.className = "message";
+  try {
+    const result = await postJson(SUBMIT_WEBHOOK_URL, values);
+    if (!result.success) throw new Error(result.message || "We could not submit your request.");
+    message.className = "message show success";
+    message.innerHTML = "Your request has been received. Keep this ticket reference safe for tracking:<span class='ticket-result'></span>";
+    message.querySelector(".ticket-result").textContent = result.ticket_id || "Reference not returned";
+    message.appendChild(buildResultCard(result));
+    form.reset();
+  } catch (error) { showMessage(message, error.message || "Something went wrong. Please try again.", "error"); }
+  finally { button.disabled = false; button.innerHTML = 'Send maintenance request <span>→</span>'; }
+});
+document.getElementById("trackForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const message = document.getElementById("trackMessage");
+  const button = document.getElementById("trackBtn");
+  const ticket_id = document.getElementById("ticket_id").value.trim();
+  if (!TRACK_WEBHOOK_URL || TRACK_WEBHOOK_URL.includes("PASTE_")) {
+    message.className = "track-message show error"; message.textContent = "Please add your n8n Track Ticket webhook URL in the HTML configuration first."; return;
+  }
+  button.disabled = true; button.textContent = "…";
+  message.className = "track-message";
+  try {
+    const result = await postJson(TRACK_WEBHOOK_URL, { ticket_id });
+    if (!result.success || !result.ticket) throw new Error(result.message || "Ticket not found. Check the reference and try again.");
+    const t = result.ticket;
+    message.className = "track-message show";
+    message.innerHTML = "";
+    const heading = document.createElement("strong"); heading.textContent = "Ticket " + (t.ticket_id || ticket_id); message.appendChild(heading);
+    const meta = document.createElement("div"); meta.className = "track-meta";
+    [["Status",t.status],["Hazard level",t.hazard_class],["Priority",t.priority],["Category",t.category],["Investigate by",t.investigate_by ? deadlineText(t.investigate_by) : ""],["Last updated",t.updated_at ? new Date(t.updated_at).toLocaleString("en-GB", { timeZone: "Europe/London", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "Not available"]].forEach(([label,value]) => {
+      const cell=document.createElement("div"), small=document.createElement("small"), bold=document.createElement("b");
+      small.textContent=label; bold.textContent=value || "Not available"; cell.append(small,bold); meta.appendChild(cell);
+    });
+    message.appendChild(meta);
+    if (t.summary) { const summary=document.createElement("p"); summary.style.margin="12px 0 0"; summary.textContent=t.summary; message.appendChild(summary); }
+  } catch (error) { message.className = "track-message show error"; message.textContent = error.message || "Unable to retrieve this ticket."; }
+  finally { button.disabled = false; button.textContent = "Track"; }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+{
+  "name": "FixFlow - B Track Ticket v2",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "fixflow-track",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "6d3402b3-7528-4055-9f4b-d7c8d5a01582",
+      "name": "Track Request",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "3969ff8f-324c-49ad-8089-fb7e8a4e91f0"
+    },
+    {
+      "parameters": {
+        "resource": "record",
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "app249ay13kVkBq4x",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblprTj343mWlUhOH",
+          "mode": "id"
+        },
+        "options": {
+          "typecast": true
+        },
+        "filterByFormula": "={{ '{Ticket ID}=' + JSON.stringify(String($json.body.ticket_id || '').trim()) }}",
+        "returnAll": false,
+        "limit": 1
+      },
+      "id": "cad55848-f459-40a8-b122-5520a88434dd",
+      "name": "Find Ticket",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        220,
+        300
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "89385513-d90c-42b5-9853-c86d385a1bb8",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "4e3e18a6-c3c9-4d63-964b-aa842e3be3e5",
+      "name": "Ticket Found?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ (() => { const f = $json.fields || $json; return {\n  \"success\": true,\n  \"ticket\": {\n    \"ticket_id\": f[\"Ticket ID\"],\n    \"category\": f[\"Category\"] || \"Pending triage\",\n    \"hazard_class\": f[\"Hazard Class\"] || \"\",\n    \"priority\": f[\"Priority\"] || \"\",\n    \"status\": f[\"Status\"],\n    \"summary\": f[\"AI Summary\"] || \"\",\n    \"investigate_by\": f[\"Investigate By\"] || \"\",\n    \"updated_at\": f[\"Updated At\"] || f[\"Created At\"] || \"\"\n  }\n}; })() }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "5beae041-4ed6-4257-acca-e0bb4403fa2a",
+      "name": "Respond with Ticket",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"success\": false, \"message\": \"We could not find a ticket with that ID. Please check it and try again.\" } }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "0d80da16-462a-4ff0-87b0-aa52af9b301f",
+      "name": "Respond Not Found",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Track Request": {
+      "main": [
+        [
+          {
+            "node": "Find Ticket",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Ticket": {
+      "main": [
+        [
+          {
+            "node": "Ticket Found?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ticket Found?": {
+      "main": [
+        [
+          {
+            "node": "Respond with Ticket",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Not Found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
