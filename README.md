@@ -4,7 +4,7 @@
 
 FixFlow is a property maintenance request and tracking system built with a static website, n8n workflows, Airtable and Google Gemini. It was built as my final capstone for the 10Alytics Business AI Automation class (Product 2, FixFlow), then extended with Awaab's Law compliance logic for UK social housing.
 
-- **Live site:** `ADD YOUR VERCEL URL HERE`
+- **Live site:** `https://fixflow-capstone.vercel.app/`
 - **Author:** Zainab
 - **Stack:** HTML/CSS/JS on Vercel, n8n on PikaPods (workflow engine), Airtable (database), Google Gemini (AI triage), Gmail (emergency alert)
 
