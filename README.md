@@ -108,3 +108,46 @@ docs/screenshots/           evidence
 ```
 
 Built for the 10Alytics Business AI Automation final capstone.
+## Screenshots
+
+### Resident view (live site)
+
+*Emergency result card*
+
+![Emergency result card](02-result-emergency-electrical.jpeg)
+
+*Track a request*
+
+![Track ticket card](01-track-ticket-card.jpeg)
+
+### Airtable records
+
+*Tickets*
+
+![Airtable tickets](03-airtable-maintenance-track.jpeg)
+
+*Hazard class, priority and human review*
+
+![Hazard class and priority](04-airtable-hazard-and-priority.jpeg)
+
+*Both Awaab's Law clocks and reminders*
+
+![Deadlines and reminders](05-airtable-deadlines-and-reminders.jpeg)
+
+*Activity log*
+
+![Activity log](06-airtable-activity-log.png)
+
+### n8n workflows
+
+*Workflow A: submit and triage*
+
+![Workflow A, part 1](07-workflow-a-submit-traige-1.png)
+
+![Workflow A, part 2](08-workflow-a-submit-triage-2.png)
+
+*Workflow B: track a ticket*
+
+![Workflow B, part 1](09-workflow-b-track-ticket-1.png)
+
+![Workflow B, part 2](10-workkflow-b-track-ticket-2.png)
