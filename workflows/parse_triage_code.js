@@ -117,6 +117,22 @@ if (t.hazard_class === 'Emergency') {
   investigateBy = 'No statutory hazard deadline (Routine)';
 }
 
+// 7. Second Awaab's Law clock: make safe by, status and reminder text.
+let makeSafeBy, deadlineStatus, reminderNote;
+if (t.hazard_class === 'Emergency') {
+  makeSafeBy = investigateBy;
+  deadlineStatus = 'Within 24 hours';
+  reminderNote = 'Emergency: investigate and make safe within 24 hours.';
+} else if (t.hazard_class === 'Significant') {
+  makeSafeBy = '5 working days after the investigation is completed';
+  deadlineStatus = 'Investigation + 5 working days';
+  reminderNote = 'Significant: investigate within 10 working days. Send the tenant a written summary within 3 working days of the investigation ending. Make safe within 5 working days of the investigation ending.';
+} else {
+  makeSafeBy = 'No statutory deadline (Routine)';
+  deadlineStatus = 'No statutory deadline';
+  reminderNote = 'Routine: no Awaab\'s Law deadline. Handle through normal repairs.';
+}
+
 return [{ json: { ...prep, ...t, ai_ok: aiOk, safety_rule: safetyRule,
   awareness_timestamp: formatLondon(awarenessDate), awareness_timestamp_source: awarenessSource,
-  investigate_by: investigateBy } }];
+  investigate_by: investigateBy, make_safe_by: makeSafeBy, deadline_status: deadlineStatus, reminder_note: reminderNote } }];

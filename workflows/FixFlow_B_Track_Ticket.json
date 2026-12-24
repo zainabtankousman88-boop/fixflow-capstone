@@ -10,7 +10,7 @@
           "allowedOrigins": "*"
         }
       },
-      "id": "6d3402b3-7528-4055-9f4b-d7c8d5a01582",
+      "id": "956235dc-4963-4c5e-af9c-a67bfc3c847c",
       "name": "Track Request",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
@@ -18,7 +18,7 @@
         0,
         300
       ],
-      "webhookId": "3969ff8f-324c-49ad-8089-fb7e8a4e91f0"
+      "webhookId": "cacb9ee6-c05d-46ab-8ffe-46b27888498a"
     },
     {
       "parameters": {
@@ -41,7 +41,7 @@
         "returnAll": false,
         "limit": 1
       },
-      "id": "cad55848-f459-40a8-b122-5520a88434dd",
+      "id": "459898bc-b96f-4c0a-a76c-5a048a10535a",
       "name": "Find Ticket",
       "type": "n8n-nodes-base.airtable",
       "typeVersion": 2.1,
@@ -61,7 +61,7 @@
           },
           "conditions": [
             {
-              "id": "89385513-d90c-42b5-9853-c86d385a1bb8",
+              "id": "fa480965-b0c2-4975-8a09-686fcd3979ce",
               "leftValue": "={{ $json.id }}",
               "rightValue": "",
               "operator": {
@@ -75,7 +75,7 @@
         },
         "options": {}
       },
-      "id": "4e3e18a6-c3c9-4d63-964b-aa842e3be3e5",
+      "id": "459701b2-cae7-4372-a637-f290a6a76b62",
       "name": "Ticket Found?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -87,12 +87,12 @@
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ (() => { const f = $json.fields || $json; return {\n  \"success\": true,\n  \"ticket\": {\n    \"ticket_id\": f[\"Ticket ID\"],\n    \"category\": f[\"Category\"] || \"Pending triage\",\n    \"hazard_class\": f[\"Hazard Class\"] || \"\",\n    \"priority\": f[\"Priority\"] || \"\",\n    \"status\": f[\"Status\"],\n    \"summary\": f[\"AI Summary\"] || \"\",\n    \"investigate_by\": f[\"Investigate By\"] || \"\",\n    \"updated_at\": f[\"Updated At\"] || f[\"Created At\"] || \"\"\n  }\n}; })() }}",
+        "responseBody": "={{ (() => { const f = $json.fields || $json; return {\n  \"success\": true,\n  \"ticket\": {\n    \"ticket_id\": f[\"Ticket ID\"],\n    \"category\": f[\"Category\"] || \"Pending triage\",\n    \"hazard_class\": f[\"Hazard Class\"] || \"\",\n    \"priority\": f[\"Priority\"] || \"\",\n    \"status\": f[\"Status\"],\n    \"summary\": f[\"AI Summary\"] || \"\",\n    \"investigate_by\": f[\"Investigate By\"] || \"\",\n    \"make_safe_by\": f[\"Make Safe By\"] || \"\",\n    \"deadline_status\": f[\"Deadline Status\"] || \"\",\n    \"reminder_note\": f[\"Reminder Note\"] || \"\",\n    \"updated_at\": f[\"Updated At\"] || f[\"Created At\"] || \"\"\n  }\n}; })() }}",
         "options": {
           "responseCode": 200
         }
       },
-      "id": "5beae041-4ed6-4257-acca-e0bb4403fa2a",
+      "id": "b6014877-1286-4a01-be2a-1f6ee267b879",
       "name": "Respond with Ticket",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
@@ -109,7 +109,7 @@
           "responseCode": 200
         }
       },
-      "id": "0d80da16-462a-4ff0-87b0-aa52af9b301f",
+      "id": "24e33d9a-991d-484a-bfd9-5c6e9b6f802f",
       "name": "Respond Not Found",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,

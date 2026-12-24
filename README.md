@@ -1,10 +1,10 @@
-# FixFlow: UK-compliant maintenance triage
+# FixFlow: Awaab's Law maintenance triage for English social housing
 
 **Residents report a repair. AI suggests how serious it is. Safety rules and the calendar decide the legal deadline.**
 
-FixFlow is a property maintenance request and tracking system built with a static website, n8n workflows, Airtable and Google Gemini. It was built as my final capstone for the 10Alytics Business AI Automation class (Product 2, FixFlow), then extended with Awaab's Law compliance logic for UK social housing.
+FixFlow is a property maintenance request and tracking system built with a static website, n8n workflows, Airtable and Google Gemini. It was built as my final capstone for the 10Alytics Business AI Automation class (Product 2, FixFlow), then extended with Awaab's Law compliance logic for social housing in England.
 
-- **Live site:** `https://fixflow-capstone.vercel.app/`
+- **Live site:** https://fixflow-capstone.vercel.app
 - **Author:** Zainab
 - **Stack:** HTML/CSS/JS on Vercel, n8n on PikaPods (workflow engine), Airtable (database), Google Gemini (AI triage), Gmail (emergency alert)
 
@@ -12,7 +12,7 @@ FixFlow is a property maintenance request and tracking system built with a stati
 
 ## The problem
 
-Maintenance teams get repair reports in free text, by email, phone and forms. Someone has to read each one, decide how urgent it is and remember the deadline. In UK social housing the cost of getting that wrong is serious: under Awaab's Law, landlords must treat the most dangerous hazards (such as gas or electrical risks) within 24 hours, and investigate significant hazards, including damp and mould, within 10 working days.
+Maintenance teams get repair reports in free text, by email, phone and forms. Someone has to read each one, decide how urgent it is and remember the deadline. In social housing in England the cost of getting that wrong is serious: under Awaab's Law, landlords must make emergency hazards (such as a gas leak) safe within 24 hours, and investigate significant hazards, including damp and mould, within 10 working days, then make them safe within 5 working days of the investigation ending. FixFlow shows both clocks on every ticket (Investigate By and Make Safe By). For significant hazards the second clock starts when the investigation ends, so it is shown as a rule, not a date.
 
 A basic ticket system would just store the message. FixFlow reads it, classifies the hazard, sets the priority, works out the deadline and tells a person when they must look at it.
 
@@ -54,6 +54,9 @@ A basic ticket system would just store the message. FixFlow reads it, classifies
 Extra rules: property not usable raises LOW to MEDIUM. A security issue where the property cannot be secured is at least HIGH.
 
 ### Awaab's Law scope
+
+Awaab's Law applies to **social rented housing in England** (council and housing association homes). It does not yet cover private renters, although the Government has consulted on extending it, and Wales and Scotland have their own rules. It is being introduced in phases: Phase 1 (27 October 2025) covered emergency hazards and significant damp and mould. Phase 2 (30 November 2026) extended the significant-hazard rules to excess cold and heat, falls, structural collapse, fire and explosions, electrical hazards and hygiene hazards. Phase 3 will extend them to the remaining hazards. FixFlow's "Significant" class covers these hazard types, so it needs no new timescale.
+
 
 Implemented: the 24-hour emergency timescale and the 10-working-day investigation timescale, with the awareness time recorded when the report is received (server time, which the tenant cannot edit).
 

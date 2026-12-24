@@ -1,6 +1,6 @@
 # Five-minute demo script
 
-**0:00 Problem (30 s).** "Repair reports arrive as free text. In UK social housing, a missed deadline for a gas or damp and mould hazard is a legal and human risk. FixFlow reads each report, classifies the hazard, sets the priority and calculates the legal deadline."
+**0:00 Problem (30 s).** "Repair reports arrive as free text. In English social housing, a missed deadline for a gas or damp and mould hazard is a legal and human risk. FixFlow reads each report, classifies the hazard, sets the priority and calculates the legal deadline."
 
 **0:30 Report a normal issue (45 s).** Open the live site. Submit the washing machine report. Show the result card: Routine, no deadline.
 

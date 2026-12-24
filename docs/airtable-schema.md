@@ -22,6 +22,9 @@
 | Needs Human Review | Checkbox | Set by rules, not only by the AI |
 | Awareness Timestamp | Single line text | When FixFlow received the report (UK time) |
 | Investigate By | Single line text | Calculated legal deadline (UK time) |
+| Make Safe By | Single line text | Emergency: same as Investigate By (24 hours). Significant: "5 working days after the investigation is completed". Routine: no statutory deadline |
+| Deadline Status | Single line text | Short label, e.g. Within 24 hours, Investigation + 5 working days, No statutory deadline |
+| Reminder Note | Single line text | One-line reminder of the rule that applies to the ticket |
 | Status | Single select | RECEIVED, REVIEWED, IN PROGRESS, COMPLETED |
 | Created At, Updated At | Date and time | |
 
