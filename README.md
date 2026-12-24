@@ -6,7 +6,7 @@ FixFlow is a property maintenance request and tracking system built with a stati
 
 - **Live site:** `ADD YOUR VERCEL URL HERE`
 - **Author:** Zainab
-- **Stack:** HTML/CSS/JS on Vercel, n8n (workflow engine), Airtable (database), Google Gemini (AI triage), Gmail (emergency alert)
+- **Stack:** HTML/CSS/JS on Vercel, n8n on PikaPods (workflow engine), Airtable (database), Google Gemini (AI triage), Gmail (emergency alert)
 
 ![FixFlow architecture](docs/architecture.png)
 
@@ -83,12 +83,12 @@ Body text is 16px with 48px minimum touch targets. Greys were darkened to meet W
 
 1. **Airtable:** create a base called FixFlow with the two tables in [docs/airtable-schema.md](docs/airtable-schema.md). Create an access token with access to that base.
 2. **n8n:** import `workflows/FixFlow_A_Submit_Request.json` and `workflows/FixFlow_B_Track_Ticket.json`. In each Airtable node pick your Airtable credential and your base and tables. Pick your Gemini credential on the model node. In **Emergency Alert** pick a Gmail credential and replace `YOUR_TEST_INBOX@example.com`. Publish both workflows.
-3. **Expose n8n:** run n8n with `WEBHOOK_URL` set to your public HTTPS address (for example an ngrok static domain).
+3. **Host n8n where the internet can reach it.** The live demo runs n8n on PikaPods (cloud hosting), which gives public HTTPS webhook addresses. For local testing you can instead run n8n on your own computer with an ngrok tunnel and set `WEBHOOK_URL` to the tunnel address.
 4. **Website:** in `index.html`, set `SUBMIT_WEBHOOK_URL` and `TRACK_WEBHOOK_URL` to your production webhook addresses (`/webhook/fixflow-request` and `/webhook/fixflow-track`), then deploy the folder to Vercel or any static host.
 
 ## Known limits and next steps
 
-- The demo runs n8n on my own computer through an ngrok tunnel, so the live site only works while that machine is on. A production version would host n8n in the cloud.
+- n8n is hosted on PikaPods, a small managed host, so the live demo does not depend on my own computer. A larger production deployment would add monitoring, backups and a paid hosting plan.
 - The webhooks have no authentication or rate limiting. A production version needs both.
 - Next: a daily deadline-check workflow that warns before a deadline is missed, an admin workflow for status updates, a property dropdown fed from Airtable, and the later Awaab's Law stages.
 
